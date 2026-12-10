@@ -1,0 +1,31 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.04706,0.04706,0.04706,1"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.01961,0.01961,0.01961,1"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Tape Loops",
+      "layers": [
+        {
+          "name": "Tape Loops",
+          "image-name": "TapeLoops.svg",
+          "glass": false
+        }
+      ],
+      "specular": false
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

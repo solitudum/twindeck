@@ -1,0 +1,47 @@
+name: Twindeck
+options:
+  deploymentTarget:
+    macOS: '14.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ''
+targets:
+  Twindeck:
+    type: application
+    platform: macOS
+    sources:
+      - path: Twindeck
+        excludes:
+          - Resources
+      - path: Twindeck/Resources
+        buildPhase: resources
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: studio.twindeck.mac
+        MARKETING_VERSION: '0.1.0'
+        CURRENT_PROJECT_VERSION: '1'
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: '-'
+  TwindeckTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: Twindeck
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Twindeck:
+    build:
+      targets:
+        Twindeck: all
+        TwindeckTests: [test]
+    test:
+      targets: [TwindeckTests]
